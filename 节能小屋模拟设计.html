@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html data-page-node-id="5817G88ffZ54GZpxULEEg6" lang="zh-CN">
+<head data-page-node-id="LKdbgZHAFqj4ue2HpApbP6">
+<script data-page-node-id="QMz8log8xTlR8qzvZoL6G6" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="7zfbrAywOkkH0EhqFOEDnp" charset="UTF-8">
+<meta data-page-node-id="LMref0WKykSQKRPzjPXmLm" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="VquStagPPVG9W4Ww3hxDjs" data-pnid-children="kYiYoudus6hO3siiXVT7as">节能小屋模拟设计</title>
+<style data-page-node-id="thZ04F0fhGrsswn0lJn1z9" data-pnid-children="BwfjLOy5O9wyIPzmMJtich">
+  :root{
+    --bg:#f5f7f6;--surface:#fff;--surface-2:#eef3f1;--line:#d8e0dc;--text:#1f2937;--muted:#4b5563;
+    --primary:#0f766e;--primary-600:#115e59;--primary-050:#e6f4f1;--accent:#16a34a;
+    --warn:#b45309;--danger:#b91c1c;--sky:#0284c7;--radius:12px;--shadow:0 2px 10px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}html,body{margin:0;height:100%}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+  button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .app{display:flex;flex-direction:column;height:100vh;min-height:660px}
+
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;font-size:17px;color:var(--primary-600);margin-right:auto}
+  .brand small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .field{display:flex;align-items:center;gap:6px}.field label{font-weight:600;color:var(--muted);font-size:12px}
+  select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 9px;min-width:120px}
+  .btn{border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:8px;padding:7px 12px;font-weight:600;transition:transform .2s ease,background-color .2s ease}
+  .btn:hover{transform:scale(1.05);background:var(--primary-600)}.btn:active{transform:scale(.95)}
+  .btn.secondary{background:#fff;color:var(--primary-600)}.btn.secondary:hover{background:var(--primary-050)}
+  .btn.warn{background:#fff;color:var(--warn);border-color:#d6a253}
+
+  .main{display:grid;grid-template-columns:314px minmax(0,1fr) 314px;gap:12px;padding:12px;flex:1;min-height:0}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .side,.data{overflow-y:auto;padding:12px}
+  .side h2,.data h2{margin:0 0 4px;font-size:15px;color:var(--primary-600)}
+  .sub{color:var(--muted);font-size:12px;margin:0 0 10px}
+  .accordion{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}.accordion h3{margin:0}
+  .acc-trigger{width:100%;display:flex;justify-content:space-between;background:var(--primary-050);border:0;padding:11px;text-align:left;font-weight:700;color:var(--primary-600)}
+  .acc-trigger .chev{transition:transform .2s ease}.acc-trigger[aria-expanded="true"] .chev{transform:rotate(90deg)}
+  .acc-body{padding:11px;border-top:1px solid var(--line)}.acc-body[hidden]{display:none}
+  .divider{height:1px;background:var(--line);margin:12px 0}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.mini{font-size:12px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0}
+  .switch{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.switch input{width:18px;height:18px;accent-color:var(--primary)}
+  .seg{display:flex;gap:5px;flex-wrap:wrap}.seg button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-size:12px;transition:transform .2s ease,background-color .2s ease}
+  .seg button:hover{transform:scale(1.05)}.seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;margin-left:5px}
+  .tag.hi{background:#dcfce7;color:#166534}.tag.mid{background:#fef3c7;color:#92400e}.tag.low{background:#fee2e2;color:#991b1b}
+  .card{border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;background:#fff}.card b{display:block;margin-bottom:4px}
+  input[type=range]{width:100%;accent-color:var(--primary)}
+  .range-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.range-head output{font-weight:700;color:var(--primary-600)}
+  .zone{border:2px solid var(--primary-050);border-radius:11px;padding:10px;margin-bottom:10px;background:#fbfdfc}
+  .zone h4{margin:0 0 8px;color:var(--primary-600);font-size:13px}
+  .stepper{display:flex;align-items:center;gap:7px}.stepper button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700}
+  .list{margin:7px 0;padding:0;list-style:none;display:grid;gap:5px}.list li{background:var(--surface-2);border-radius:8px;padding:8px}
+  .linkbtn{border:0;background:transparent;color:var(--danger);font-size:12px;text-decoration:underline}
+  .error{color:var(--danger);font-size:12px;margin-top:8px}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;place-items:center;z-index:100;padding:16px}
+  .modal[aria-hidden="false"]{display:grid}
+  .modal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 40px rgba(15,23,42,.28);width:min(380px,100%);padding:18px}
+  .modal-card h3{margin:0 0 4px;font-size:16px;color:var(--primary-600)}
+  .modal-card p.sub{margin:0 0 14px}
+  .modal-card label{display:block;font-weight:600;font-size:12px;color:var(--muted);margin:10px 0 4px}
+  .modal-card input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;box-sizing:border-box}
+  .fname-preview{margin-top:12px;padding:8px 10px;background:var(--surface-2);border-radius:8px;font-size:12px;color:var(--muted);word-break:break-all}
+  .fname-preview b{color:var(--primary-600)}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+
+  .stage{position:relative;overflow:hidden;min-height:420px}#canvasWrap{position:absolute;inset:0}#canvasWrap canvas{display:block;width:100%;height:100%}
+  .stage-badge{position:absolute;left:12px;top:12px;right:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .stage-badge span{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12px;color:var(--muted)}
+  #fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--danger);background:#fff}
+  .dim-grid{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--line);overflow-x:auto}
+  .dim-grid div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:11px;white-space:nowrap}
+  .dim-grid span{display:block;color:var(--muted)}.dim-grid b{color:var(--primary-600);font-size:13px}
+  .dim-title{display:flex;align-items:center;font-weight:700;color:var(--primary-600);background:var(--primary-050)!important;border-color:var(--primary)!important}
+
+  .kpi{border-bottom:1px dashed var(--line);padding:9px 0}.kpi:last-child{border-bottom:0}
+  .kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:21px;font-weight:800;letter-spacing:-.02em}.kpi .value small{font-size:12px;font-weight:600;color:var(--muted)}
+  .budget-track{height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px}.budget-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+  .over{color:var(--danger);font-weight:700;font-size:12px;margin-top:4px}
+  .energy-row{display:flex;gap:8px}.energy-row .kpi{flex:1;min-width:0}
+  .delta{font-size:12px;margin-top:5px;padding:6px 8px;border-radius:7px;background:var(--surface-2)}.delta.up{color:var(--danger)}.delta.down{color:var(--accent)}
+  .thermo{display:flex;gap:12px;margin-top:7px}.thermo-scale{position:relative;width:30px;height:140px;border:2px solid #9ca3af;border-radius:16px;background:linear-gradient(to top,#dbeafe,#fef3c7,#fee2e2);overflow:hidden}
+  .thermo-zone{position:absolute;left:0;right:0;bottom:57.9%;height:14%;background:rgba(34,197,94,.5)}.thermo-mercury{position:absolute;left:7px;right:7px;bottom:6px;border-radius:8px;transition:height .35s ease}
+  .thermo-info{flex:1;display:flex;flex-direction:column;justify-content:center}.temperature{font-size:27px;font-weight:800}
+  .comfort{color:var(--accent);font-weight:700}.uncomfort{color:var(--warn);font-weight:700}
+  .meter{margin:8px 0 0}.meter-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .meter-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:4px}.meter-fill{height:100%;border-radius:999px;transition:width .3s ease}
+  .meter-note{font-size:12px;margin-top:3px;font-weight:700}.scores{display:grid;gap:7px;margin-top:8px}
+  .score-row{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:7px;font-size:12px}.score-row strong{text-align:right}
+  .bottom{padding:9px 16px;background:var(--surface);border-top:1px solid var(--line);text-align:center;color:var(--warn);font-weight:700}
+  @media(max-width:1180px){.main{grid-template-columns:280px minmax(0,1fr)}.data{grid-column:1/-1;max-height:260px}}
+  @media(max-width:720px){.app{height:auto;min-height:100vh}.main{display:flex;flex-direction:column;padding:8px}.stage{order:-1;min-height:370px}.side,.data{max-height:none;overflow:visible}.dim-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-page-node-id="VwmYXB8Db7cgkJJ2lbhaIB">
+<div data-page-node-id="CfmgG62EXJNOvmlSyg6Jb2" class="app">
+  <header data-page-node-id="LJ8As42hm9hk8V7ytSLosS" class="topbar">
+    <div data-page-node-id="DuXZ8WbdodaCc3fEY9JPju" class="brand"><!--pnid:8R8wUcjDJxq6Rg2tKwcH3m-->节能小屋模拟设计<small data-page-node-id="TUslThq4T4QYI950mOMFIB"><!--pnid:Wpy4NMoaLbpcxDSoXtpGvK-->3D 节能 · 采光 · 投资回本模拟</small></div>
+    <div data-page-node-id="qBVP7inGL3zNy60D54dynN" class="field"><label data-page-node-id="ASWAqEoB42zgzhY6gu9g3k" for="climate"><!--pnid:Dpb2DDz4BA9csAVyKb42yr-->气候区</label>
+      <select data-page-node-id="KoEEKfWUwiKlV2nFZO1GUF" id="climate"><option data-page-node-id="mFlvji9lWCiy7vRrgT68sG" value="severeCold"><!--pnid:NTihSy9W9qgj7apDwLI7zH-->严寒（哈尔滨）</option><option data-page-node-id="GAnbrgezV3cjcBqI8NCkqM" value="hotCold"><!--pnid:7UQKsCD7Rz6z9FkB7V1UUe-->夏热冬冷（上海）</option><option data-page-node-id="r78I2CrcxbH3eCIOVWqK9Y" value="hotWarm"><!--pnid:1c4tFMcYMEpzS0mPQsPcEJ-->夏热冬暖（广州）</option><option data-page-node-id="hvWLSdb6trpgFmfTSqcUUS" value="mild"><!--pnid:miJxkxGeQBEwiYi0neAUuX-->温和（昆明）</option></select>
+    </div>
+    <button data-page-node-id="lKQUnV2RUtAQwUciDrDBNV" class="btn warn" id="testBtn" type="button"><!--pnid:Zt5DafT2wXyukrGUGSoTCB-->冬季测试</button>
+    <button data-page-node-id="E5zwAryUaZdC9r0hjA5BZ9" class="btn secondary" id="exportBtn" type="button"><!--pnid:CjrpCEaJrLO4YdiAb9OXNN-->导出</button>
+    <button data-page-node-id="3IwSD285ooS5zpi8k72MKZ" class="btn secondary" id="importBtn" type="button"><!--pnid:BHVVhEEVwB3c2JfdNQXUEV-->导入</button>
+    <input data-page-node-id="1PQ6pQHZsppYxeKJLIFuKz" accept="application/json,.json" hidden id="importFile" type="file">
+  </header>
+
+  <main data-page-node-id="clnskuELUClSwMClOpzfWG" class="main">
+    <aside data-page-node-id="r0YPrOybIH6si53U9vjgGb" aria-label="改造操作面板" class="panel side">
+      <h2 data-page-node-id="hUGgihP7hocSTT00EcBiQR"><!--pnid:xSHQQE17dzVZKYVZJfATof-->改造工具箱</h2><p data-page-node-id="QeoNBe1Oezth0hJSibU9jm" class="sub"><!--pnid:sVnjnN1g27a6Mi31k3WowL-->价格为真实造价（元），电费按 <b data-page-node-id="RMCJLWKaH9H2lDi6QOcqSN"><!--pnid:181Br5XNYSUeKhMMrXSyPu-->¥0.65/kWh</b><!--pnid:RNEGL7JNJsHaZxDMpE5jCn--> 计。</p>
+
+      <section data-page-node-id="PqwkFSnKRVA7UlLeoK2873" class="accordion"><h3 data-page-node-id="Tx2UFABD6phK7RuwuWfoPo"><button data-page-node-id="VZNv4budW7leRJwmywMcaI" aria-controls="tempBody" aria-expanded="true" class="acc-trigger" type="button"><!--pnid:9v2dVWNO2sa461twxAeSyz-->调温设定 <span data-page-node-id="JxUaWKzs8JOVjJdfhSPohj" class="chev"><!--pnid:LhZ9aWvgGxKiLkKkEqVjhI-->›</span></button></h3>
+        <div data-page-node-id="mGeGat2V24Var5ky7f89Kp" class="acc-body" id="tempBody">
+          <div data-page-node-id="v6wxowyxzbyPww8UCARXD8" class="range-head"><span data-page-node-id="4vZqbmiggSlYdKsEgFQAAm"><!--pnid:hvdBiBR86z6cIyMzjQmWGp-->目标温度（22~26℃）</span><output data-page-node-id="ysJPbRMM38dWNj9Jj4TAXB" id="targetOut"><!--pnid:gZLqGk99InkjtJEddk89rq-->24.0 ℃</output></div>
+          <input data-page-node-id="M7BqkMaBlavlZeB3lpesDp" aria-label="目标温度，范围22到26摄氏度" id="targetTemp" max="26" min="22" step="0.5" type="range" value="24">
+          <p data-page-node-id="Er6wc2dquO5Pxeq8RPFS0c" class="hint"><!--pnid:EZkIN33SF10pyBEt2D2eTl-->目标温度限定在 22~26℃ 舒适区间；右侧显示调温后实际温度，设备能力上限约 25 kWh/天，极端气候可能达不到设定值。</p>
+        </div>
+      </section>
+
+      <section data-page-node-id="bF6WLHvhmTrRTe1fDZAEWV" class="accordion"><h3 data-page-node-id="zc7nkOvOnEAqZaSWUTRuYY"><button data-page-node-id="xR6oIAgBxjAcTQT9J7rpAP" aria-controls="wallBody" aria-expanded="true" class="acc-trigger" type="button"><!--pnid:c7ZaEQPyf5YxGYtWJ2f9UG-->墙体改造（多层） <span data-page-node-id="l4saGVkcEu67H3eszE9boF" class="chev"><!--pnid:Ffu75k5nyMvmOsmUk492fU-->›</span></button></h3>
+        <div data-page-node-id="zU4KDBY3SjbgW8b8qLumZD" class="acc-body" id="wallBody">
+          <div data-page-node-id="hEs6h74Sw9eG4LVUZ8qVl5" id="layerList"></div>
+          <div data-page-node-id="mXcRaKbIEQ9D7tfOpDigl5" class="row"><button data-page-node-id="k21V6ZIsR58nseCxLGcgZl" class="btn secondary" id="addLayer" type="button"><!--pnid:Uw2VLxRj1vILzQsH9Nhv1R-->+ 增加一层墙体</button><span data-page-node-id="TzJyAUMa6bfp3IOpBj8tvN" class="mini" id="thickText"></span></div>
+          <div data-page-node-id="vQVVSbl8s0v0If1QQVoTqs" class="divider"></div>
+          <label data-page-node-id="hJuEIyyik7TEyCLnlYycsg" class="switch"><input data-page-node-id="Ecwr39VCoU1VsiEAzWyytv" id="greenWall" type="checkbox"><!--pnid:a2v8GO7QCM1IpKXuCOTMyQ--> 墙面绿化</label>
+          <p data-page-node-id="lX6272GqT09UxnDutjn947" class="mini" id="greenNote"></p>
+        </div>
+      </section>
+
+      <section data-page-node-id="H27fPSX0CgJ0lkACADAURh" class="accordion"><h3 data-page-node-id="navd43XvG57LXVbYqN7csb"><button data-page-node-id="rZCl9r5v634XLwgtv9v4WB" aria-controls="openBody" aria-expanded="false" class="acc-trigger" type="button"><!--pnid:zQL40QE4rYgSanIy1LABk8-->门与窗户 <span data-page-node-id="minNq72g4V9u8m9BrXkXBl" class="chev"><!--pnid:ijQ0em0slVrl3us3nKOvW0-->›</span></button></h3>
+        <div data-page-node-id="LnAzHNjS51g5KeLZItvn81" class="acc-body" hidden id="openBody"><div data-page-node-id="X2qyZ1tDxE62kCa87GSQeb" id="faceList"></div>
+          <p data-page-node-id="6gvNy8mmDE8IRQefoZ3u9q" class="hint"><!--pnid:rcDSQMMp3gbSObPX6GZ3b5-->门宽度固定 2㎡，不可调尺寸；窗户滑块上限会自动扣除门面积，两者不重叠。</p>
+        </div>
+      </section>
+
+      <section data-page-node-id="Jz8cGFzoHHQkviqcAzSfCo" class="accordion"><h3 data-page-node-id="tjuSJuuX1SVAxhZBkL5FMF"><button data-page-node-id="8H8oUXOoKSBBK7bezWAzAj" aria-controls="roofBody" aria-expanded="false" class="acc-trigger" type="button"><!--pnid:BWQ6Yu3n1vJ0c05nJ10uy3-->屋顶与新能源 <span data-page-node-id="6qZENk1SMQd5JD1j3CoAWe" class="chev"><!--pnid:XQsSlg2uNwxvmMwVhc1ESJ-->›</span></button></h3>
+        <div data-page-node-id="IqrkHeDL5sy4Qp63O7quM2" class="acc-body" hidden id="roofBody">
+          <strong data-page-node-id="3ChyufhjvLnZN4CSTH4YXq"><!--pnid:7zwFYEQrSsbSGOWyZ7hN6a-->第一步：选择屋顶形状</strong>
+          <div data-page-node-id="IECL7tBYFUq3fU7IOnjxf8" aria-label="屋顶形状" class="seg" id="roofShape" role="group">
+            <button data-page-node-id="E1XOGOMm3foyj7AH5k9flI" aria-pressed="true" data-shape="flat" type="button"><!--pnid:YVMiwPCFD9gsCL94DriUAY-->平顶</button>
+            <button data-page-node-id="T1nlNGeGs5qDzwOAMBS8iJ" aria-pressed="false" data-shape="slope" type="button"><!--pnid:b9KFMuMAovbQ8teimI9Qla-->坡顶</button>
+          </div>
+          <p data-page-node-id="nTl1lSxvUx0LATxTn8RA8m" class="hint" id="roofRule"></p>
+          <div data-page-node-id="MVUFGrYQZ2eDbNSq3QC1ml" class="divider"></div>
+          <strong data-page-node-id="KKzjoZb1slGgAfIuZrCXHC"><!--pnid:GP14ysRv67ZRHoMirc1oyk-->第二步：分区域设计</strong>
+          <div data-page-node-id="Z9FIDN5myovR0KSY5ixp76" id="roofZones"></div>
+          <div data-page-node-id="QPRolKJMyJvvaNaJj5sIxn" class="divider"></div>
+          <div data-page-node-id="tX6K7vsfghUDnXGPlXiAHf" id="loadInfo"></div>
+        </div>
+      </section>
+      <p data-page-node-id="NtpqVd8Gfir3Ak6BQAhhcl" class="error" id="importError" role="alert"></p>
+    </aside>
+
+    <section data-page-node-id="kOB4jHwYXVJ3sJe8kvrhPg" aria-label="三维房屋模型" class="panel stage">
+      <div data-page-node-id="TuoFqjaxmxxXkdgnztEfoa" id="canvasWrap"></div>
+      <div data-page-node-id="eptCl7Q6cKFO68rfgFP8XQ" class="stage-badge"><span data-page-node-id="fZbwfTGQ9Ksjnh0AHAPDaw" id="envBadge"><!--pnid:5iDdU2vUoVsKxdkLKglh8C-->—</span><span data-page-node-id="3qjFq9SZE3qFRCefzn2u7j"><!--pnid:qkfjzLTUg9fuNxzT0YSFpF-->太阳与风向实时模拟 · 拖拽旋转视角</span></div>
+      <div data-page-node-id="It3N4nAf8UycNF352yJdUV" id="fallback"><!--pnid:cphNuFyDkDgFRzAzOVVoOv-->3D 引擎加载失败：请检查网络后刷新（Three.js 通过 CDN 加载）。</div>
+    </section>
+
+    <aside data-page-node-id="GFMSFNQIfzxigA1kjdk0iI" aria-label="实时数据面板" aria-live="polite" class="panel data" id="dataPanel">
+      <h2 data-page-node-id="JRi4EFoTPGaICGnppRPQzX"><!--pnid:LVIiRi3E2AJZkIarYX8s3R-->实时数据</h2>
+      <div data-page-node-id="uOEA5RmUK8dwlBZBJs4Njm" class="kpi"><div data-page-node-id="RSF74zem7WisORSjAVtTzm" class="label"><!--pnid:I7zwXcy225bjMyD34qpoAa-->总造价 / 预算 <span data-page-node-id="AAn67dRFDbNjPRl6MCkgIn" id="budgetLimit"><!--pnid:9U0pn3vcZiqLRhp1fR503W-->30000</span><!--pnid:u9bnm9HxeE0UEy6udHQ8I4--> 元</div>
+        <div data-page-node-id="YFxVC33DvZ9CwCjNboBSUX" class="value"><!--pnid:2W2dHJI0SO9VGSsafshNPb-->¥<span data-page-node-id="sQcX213fY9a9GyV4l0s4Hi" id="costValue"><!--pnid:VKXrHnLDUqIci6FpWueMXP-->0</span></div><div data-page-node-id="hjiHkJMM6W6QUgqHrBs2Zh" class="budget-track"><div data-page-node-id="XGWVKxUDHLJcVrnIrziJiP" class="budget-fill" id="budgetFill"></div></div>
+        <div data-page-node-id="Gych5YHHlh08hCoir70y5z" class="over" hidden id="budgetAlert"></div><div data-page-node-id="d6lYDpW5QSGYyqiV0kzvof" class="delta" id="glassDelta"></div>
+      </div>
+      <div data-page-node-id="Ma1BHwzRyt7qTdui20BASQ" class="kpi"><div data-page-node-id="JYpLsu9qAvWWEsD6dXmdxZ" class="label"><!--pnid:8dsLdkhY6OxlvanB7rusHy-->投资回本时间</div><div data-page-node-id="mn27Me8Nc7mXlXCBQqVaAq" class="value" id="paybackValue"><!--pnid:QILOvkHBkG7sJjqkAqFYfI-->—</div><div data-page-node-id="pn78aOOyRGkHwWJlESS411" class="mini" id="paybackNote"><!--pnid:IzukNUg2qJaqh6PWTIAnjc-->—</div></div>
+      <div data-page-node-id="kvXi9SWrSJoSa39Q68vRG7" class="energy-row"><div data-page-node-id="jyfx2JEvk0HsM2ILoa8oKF" class="kpi"><div data-page-node-id="8GskvrgI4s7B4VBE57MVZ5" class="label"><!--pnid:xEbpY7JeOd98xO6RQpe5en-->调温耗电</div><div data-page-node-id="7iDDxTMGJ3uej75BIvKXuS" class="value"><span data-page-node-id="pXIn980knxLOCn3NIY5Zqf" id="heatValue"><!--pnid:iYtiSLTSZudE85LilBE8jt-->0</span><small data-page-node-id="3Xfd2m2pMda19FwZsMtG3K"><!--pnid:gJ8sVTLuYSdhc1NxuReWjH--> kWh/天</small></div></div><div data-page-node-id="L25niZNb9LZKj1EhdEYoYi" class="kpi"><div data-page-node-id="I76XYt0m21beK0AVNe1grV" class="label"><!--pnid:oG6GMYpNl2LjfEAXNVl8wa-->补光耗电</div><div data-page-node-id="OnSSi1NzNtRAr6FWyxiom0" class="value"><span data-page-node-id="hWQtx0hrA7R1u21BAoS9v2" id="lightValue"><!--pnid:IEHDZklvkLUBqYNp5jHrkU-->0</span><small data-page-node-id="n083ufzjT6mmpkuWCuqn6x"><!--pnid:CBAGTCtX2TPlepkYUATuYU--> kWh/天</small></div></div></div>
+      <div data-page-node-id="WctkdI2AumZVTkmeDDX06U" class="energy-row"><div data-page-node-id="6wsM11Cm12ww0qWdnAy4ap" class="kpi"><div data-page-node-id="LD339Nepds1AK1cjApP6F8" class="label"><!--pnid:8J61WRHNT0rSAXXb4mb8gh-->新风耗电</div><div data-page-node-id="cyqIFBYC0DcRPxGXHGSPvt" class="value"><span data-page-node-id="0mD9XUTJOJ4Srxs7ttjiSF" id="freshValue"><!--pnid:oJuPetVGEBKNPWkqDji0SQ-->0</span><small data-page-node-id="DWESYHHOhf4B234oa6NBH6"><!--pnid:NWtX6AdhsFP0ddo99NtGgi--> kWh/天</small></div></div><div data-page-node-id="z1aNlNNHmqncMXhVofwOCM" class="kpi"><div data-page-node-id="7Dx4nVBkGVrzCdhqOJDvuS" class="label"><!--pnid:o6MFdXtgawp5o6hHMYPIPQ-->净耗电</div><div data-page-node-id="LiSYlJmkr2inGuMYs5rU87" class="value" id="netValue"><!--pnid:Puq07k0Mc35LqBVGEEc9sb-->0</div></div></div>
+      <div data-page-node-id="WhgISqroPiP9xcJCmIM4mK" class="kpi"><div data-page-node-id="8lEoo6QHU3efk4vc2uPATE" class="label"><!--pnid:caeZN60ly7FbAtyYQbAWmY-->新能源发电 / 节省</div><div data-page-node-id="1l4e1PHmT2IP502le0QZLY" class="mini" id="generationText"><!--pnid:vyE6JAv2AzkuguJ3i3YLZi-->—</div><div data-page-node-id="iF34UajPcTpJ5FN635Pgo1" class="over" hidden id="overloadAlert" role="alert"></div></div>
+      <div data-page-node-id="xBFYafVLjnNY7FZNXinXte" class="kpi"><div data-page-node-id="VRqq92JBHxULMrQ1Rsz20p" class="label"><!--pnid:A30m5MpgmfmXPYwXysCuXB-->室内实际温度（调温后）</div>
+        <div data-page-node-id="PSmQ2GGU1zyVzBdnqMd6W7" class="thermo"><div data-page-node-id="2mXBJHNCE8eyfyuJwxJ34p" aria-label="温度计，18到26摄氏度为舒适区" class="thermo-scale" role="img"><div data-page-node-id="bkFufBOK6mal6qj1ae2TgX" class="thermo-zone"></div><div data-page-node-id="60zj5VqBrAan4n9dVoopvc" class="thermo-mercury" id="thermoMercury"></div></div>
+          <div data-page-node-id="BJlnviCubdK3aq6o9KARwZ" class="thermo-info"><div data-page-node-id="5KDujHRZa0wHpG1Xzw2ma8" class="temperature" id="tempValue"><!--pnid:Ck8YllTHrkEwl9GrA2gpse-->22℃</div><div data-page-node-id="Ti7zmaabVhuL29hSlywMqZ" class="caption mini" id="tempCaption"><!--pnid:lzGfC3OibNu7IGdJWXcUyS-->自然温度 — · 目标 — · 绿色 18℃~26℃ 舒适区</div><div data-page-node-id="h8Xm349RlCK0OtCBQV1EDr" class="mini" id="comfortText"></div></div></div>
+      </div>
+      <div data-page-node-id="jsU0D71SPmJLQrvQ15q0zc" class="kpi">
+        <div data-page-node-id="6knnRZ5QWBVRrCEj72ZIht" class="meter"><div data-page-node-id="TeHZmpZ3xS0VWs90jX1s6d" class="meter-head"><span data-page-node-id="4Iw3kbrEdoUNz1L1veVwN1"><!--pnid:YfdYC0Be01PfAi45KFoAVf-->采光指数</span><strong data-page-node-id="bK0meapJklZmv7EvhJa4q0" id="daylightValue"><!--pnid:zgRfKgDwlHsU3cKGvOLQNS-->20 / 100</strong></div><div data-page-node-id="sxFvkDM0yFDrt3QV4EPyCE" class="meter-track"><div data-page-node-id="3i9Rnocsdp2xHk5COjiOO2" class="meter-fill" id="daylightFill"></div></div><div data-page-node-id="QhoDUUYKmeJhkkzqd4CKv4" class="meter-note" id="daylightNote"></div></div>
+        <div data-page-node-id="qnW1F4NWqyJCsiMN3itZ6K" class="meter"><div data-page-node-id="CBywGT0o6KbEZeV68L6S2x" class="meter-head"><span data-page-node-id="O3shCLekYLFa9kmttUk5Zm"><!--pnid:V7zjZFbA0BGrKTebKFyCYS-->通风指数</span><strong data-page-node-id="2H5iYHl7R1mGJ9yGVUD9K4" id="ventValue"><!--pnid:GcAxjnRKxDKHxZKWEKK61K-->30 / 100</strong></div><div data-page-node-id="rBrDnL2T2oAdaN7mFe4ztR" class="meter-track"><div data-page-node-id="NfRt9pLF6gnu1nxg2D1esR" class="meter-fill" id="ventFill"></div></div><div data-page-node-id="KJfsHDsBkaSupOckYQnLOq" class="meter-note mini" id="ventNote"></div></div>
+        <div data-page-node-id="o56J9t83T6LKwV5scCk9n5" class="meter"><div data-page-node-id="3MVQwBa9X9SFPItJPb7WMk" class="meter-head"><span data-page-node-id="pmN6ITyYD0ErJ8EXujjTuc"><!--pnid:lyd0ilbDciskL2OjaJhzQw-->隔音评价</span><strong data-page-node-id="HOJn3HbFAgOxHq5ab383Nk" id="soundValue"><!--pnid:o5zq5j8fsGjurDcZALobSX-->— dB</strong></div><div data-page-node-id="ZcjSmBGUAfjYZRrXBCch6D" class="meter-track"><div data-page-node-id="Zb0qtqVEnbsHUEYc3N3EH9" class="meter-fill" id="soundFill"></div></div><div data-page-node-id="rgDmzT3YCpu1RhhoXB7thh" class="meter-note mini" id="soundNote"></div></div>
+      </div>
+      <div data-page-node-id="QywpPuVbuWuC4k1C7WJI0I" class="kpi"><div data-page-node-id="t0uCzGXz0cUYlwg6yoRbPE" class="label"><b data-page-node-id="HQddXImI8dx5jPp53IFwUG"><!--pnid:1XgDHOjlpWOrGLjUVGgS4N-->总体评价</b></div><div data-page-node-id="yW8qAGBr4Rf1woZSPudNV1" class="scores" id="scores"></div></div>
+    </aside>
+  </main>
+  <div data-page-node-id="9mGniAo4TKl5S8BzjFQnpO" aria-label="房屋尺寸与屋面面积" class="dim-grid" id="dimGrid" role="group">
+    <div data-page-node-id="J01dcI3l3za815JSqIa2qD" class="dim-title"><!--pnid:2JffICLgrtbmfscd2k5xew-->房屋尺寸与屋面面积</div>
+    <div data-page-node-id="SLBA37aUMdQXZqGILAV8Ru"><span data-page-node-id="6AvsCX6JE61ix3nbbMVHE3"><!--pnid:xl1LRKaO2PmN1leTXNiHLi-->房屋长</span><b data-page-node-id="EwPsl8m59ad1LUdmL8bksW" id="dimL"><!--pnid:L68QBY8ASqSHPc2UntDdfE-->—</b></div><div data-page-node-id="Q7pgPeaOQjXapOz7k4A660"><span data-page-node-id="62DYlNbA2lKiVGrUIXqZSC"><!--pnid:zduHOPTa6uiREVdKcJlR9v-->房屋宽</span><b data-page-node-id="ymsgjxBS7aaLD9mRZPsIlw" id="dimW"><!--pnid:xwslWkYiMRZdy2xgWFXtAy-->—</b></div><div data-page-node-id="bkOBBKUhWG8KIfwxViwDH1"><span data-page-node-id="faExJRmqhFNIvCup0EYrPt"><!--pnid:6t5W79gMxQQDHVQ147A1SD-->总高度</span><b data-page-node-id="KzgVh9r4r6pVltSCsshcdf" id="dimH"><!--pnid:J6lXNTXd2ab0xQ39MuERak-->—</b></div>
+    <div data-page-node-id="ciRg62iWeoTkpIFFLL15wE"><span data-page-node-id="U3TfAoBXBPxnhwfC5JsVXq"><!--pnid:9uh4cRUrRmSGtzvEN5VywW-->墙厚</span><b data-page-node-id="rjvCD6cfOvTTctPHeR7bbq" id="dimT"><!--pnid:iRRQA9vcDtoZFUYmss6vd5-->—</b></div><div data-page-node-id="f8ScKgoQXYgPjYezMC2mHy"><span data-page-node-id="9YKj02119dgF2Aav2zWfM4"><!--pnid:pP0q7O71pOAA6jX5SsTclZ-->屋顶几何面积</span><b data-page-node-id="f1bpmXQUAy9VfpQeIu1sgA" id="dimGeo"><!--pnid:gltNwulJCFY0YkjbKI9ttT-->—</b></div><div data-page-node-id="Ez1uGWYIVDGSXZiuUXDpbc"><span data-page-node-id="fK1XUDrNSI2ZHq8tfr5kWB"><!--pnid:y9kVx29WpNQfmhYTPgeqGE-->可载物面积</span><b data-page-node-id="aYYFPUFLLulQm31jwOJNDP" id="dimUse"><!--pnid:jMvgb1w0uSZs7OYU0V819F-->—</b></div>
+  </div>
+  <footer data-page-node-id="r0fQKnKld7aOYFwsh6a1Nb" class="bottom"><!--pnid:c2rOfrCJmeYmnKcJlI1BSu-->💡 提示：严寒冬季绿化叶片落叶，保温加成会失效；坡顶两侧可分别布置光伏与天窗。</footer>
+</div>
+
+<div data-page-node-id="lKOaFEfM7bLUVAnbJNmrPa" aria-hidden="true" aria-labelledby="exportModalTitle" aria-modal="true" class="modal" id="exportModal" role="dialog">
+  <div data-page-node-id="CKtr8VEcIwSo03onDrNqHQ" class="modal-card">
+    <h3 data-page-node-id="BjOsKTzayRyVHu5TQzdKlG" id="exportModalTitle"><!--pnid:EeWGKWovsq0XF8hD9sZagQ-->导出设计文件</h3>
+    <p data-page-node-id="LVxsEdgSDzCvNXmtO6EzsQ" class="sub"><!--pnid:JJ3U2zhMIEgcKp6Vr1XecX-->请填写以下信息，用于生成导出文件名。</p>
+    <label data-page-node-id="BbAnRL6A9sWvHKhZGn4G3a" for="exportClass"><!--pnid:a36lChtPbdLCORTJkTr1vx-->班级</label>
+    <input data-page-node-id="6Tu5mjj6CkWhyhfZMWHnnG" autocomplete="off" id="exportClass" maxlength="40" type="text">
+    <label data-page-node-id="mqKufXEdX5TnRouNHuN0Kz" for="exportAuthor"><!--pnid:Y9jJuExWCjqnSSPQyg9PJO-->设计者姓名</label>
+    <input data-page-node-id="RAknEuJs7W0aAwA2Dks0Uc" autocomplete="off" id="exportAuthor" maxlength="40" type="text">
+    <div data-page-node-id="jR3dJOK7pMpLzQ7xdSqe2l" class="fname-preview"><!--pnid:mgnKntNMsa9xZB1h2PUoP2-->默认文件名：<b data-page-node-id="DkYhkguTBC2KS8uRHZvCOO" id="exportFname"><!--pnid:eCHOXndD8IDb3vnUX1LrUZ-->班级-设计者.json</b></div>
+    <div data-page-node-id="fPagKnRAMI3WZib2OblGDk" class="modal-actions">
+      <button data-page-node-id="6yLhqpandxHQnc2Dgd4Fw4" class="btn secondary" id="exportCancel" type="button"><!--pnid:KGswA3WLG7Uc3nE45PL0zD-->取消</button>
+      <button data-page-node-id="0gEjxFGNZ08NjXblDDEdie" class="btn" id="exportDownload" type="button"><!--pnid:fFkEECc4X3pbjktroq0eyi-->下载</button>
+    </div>
+  </div>
+</div>
+
+<script data-page-node-id="FnODV7cvFKdYGFFguTXFp3" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script data-page-node-id="1Hm6fnUULQMb0fUH1BNS0R" src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script data-page-node-id="LfEto7cIDK5L8FVqqNX1pB" data-pnid-children="PTfRnluqabNenNYTHpdNIX">
+"use strict";
+/* ============================================================
+   一、常量与科学参数
+   ============================================================ */
+const BUDGET = 30000;
+const ELECTRICITY_PRICE = 0.65;
+const WALL_AREA_TOTAL = 40;
+const STANDARD_T = 0.2;
+const SURFACE_R = 0.17;
+const DOOR_W = 0.9, DOOR_H = 2.05, DOOR_D = 0.24; // 高 > 宽，且高 > 厚度
+const DOOR_AREA = DOOR_W * DOOR_H;   // 门面积按真实尺寸计算
+const WALL_TOP = 2.51;               // 墙体顶面高度（含地基抬升），可容纳 2.05m 高门
+const ROOF_TILT = 0.34;              // 坡顶倾角（弧度）
+
+const WALL_MATERIALS = [
+  {id:"brick",name:"普通红砖",u:2.0,price:150,sound:45,color:0xb45a42},
+  {id:"aerated",name:"加气混凝土",u:1.0,price:250,sound:42,color:0xd8dde0},
+  {id:"mortar",name:"保温砂浆",u:0.5,price:400,sound:50,color:0xe8e2cf},
+  {id:"wool",name:"岩棉板",u:0.35,price:320,sound:55,color:0xd9c98a}
+];
+const GLASS_MATERIALS = [
+  {id:"single",name:"单层玻璃",u:5.8,price:120,sound:25},
+  {id:"double",name:"双层中空",u:2.8,price:220,sound:32},
+  {id:"lowe",name:"Low-E 玻璃",u:1.8,price:360,sound:36}
+];
+const SKY_MATERIALS = [
+  {id:"normal",name:"普通采光玻璃",u:4.0,price:300,sound:25,gen:0},
+  {id:"lowe",name:"Low-E 天窗",u:2.2,price:500,sound:34,gen:0},
+  {id:"solar",name:"发电玻璃",u:1.6,price:800,sound:36,gen:0.12}
+];
+const DOOR_MATERIALS = [
+  {id:"wood",name:"木门",u:3.0,price:300,sound:30},
+  {id:"insulated",name:"保温门",u:1.5,price:600,sound:40},
+  {id:"aluminum",name:"断桥铝门",u:1.0,price:900,sound:44}
+];
+const FACES = [
+  {id:"east",name:"东墙",az:90},{id:"south",name:"南墙",az:180},
+  {id:"west",name:"西墙",az:270},{id:"north",name:"北墙",az:0}
+];
+const CLIMATES = {
+  severeCold:{label:"严寒",winter:35,summer:12,avgW:-18,avgS:23,windW:{speed:5.5,az:315},windS:{speed:3.0,az:135},sunW:{hours:3.2,az:180},sunS:{hours:5.0,az:170}},
+  hotCold:{label:"夏热冬冷",winter:20,summer:15,avgW:4,avgS:28,windW:{speed:4.0,az:315},windS:{speed:3.2,az:135},sunW:{hours:3.5,az:180},sunS:{hours:5.2,az:175}},
+  hotWarm:{label:"夏热冬暖",winter:8,summer:18,avgW:14,avgS:29,windW:{speed:3.0,az:315},windS:{speed:4.5,az:135},sunW:{hours:4.0,az:180},sunS:{hours:4.2,az:160}},
+  mild:{label:"温和",winter:10,summer:8,avgW:8,avgS:20,windW:{speed:3.5,az:315},windS:{speed:3.2,az:135},sunW:{hours:4.5,az:180},sunS:{hours:5.5,az:175}}
+};
+/* 屋顶规则：几何面积按 3D 模型计算，可载物面积按教学规则计算 */
+const ROOF_RULES = {
+  flat:{usable:20,limit:120,panelMax:16,geo:5.7*5.7,label:"平顶：几何 32.5㎡，可承载 20㎡，限重 120kg/㎡（总 2400kg）"},
+  slope:{usable:15,limit:90,panelMax:15,geo:5.8*(3.15/Math.cos(ROOF_TILT)),label:"坡顶：单侧几何 19.3㎡，可承载 15㎡；南北各限 90kg/㎡（各 1350kg）"}
+};
+const WEIGHTS = {sky:30,panel:20,heater:80,turbine:220}; // 风机加重，突出噪声与承重影响
+
+/* ============================================================
+   二、全局状态（v3：屋顶按区域分别设计）
+   ============================================================ */
+function emptyZone(){return {panelArea:0,skylights:[],heater:false,turbines:0};}
+const state = {
+  version:3, climate:"severeCold", season:"winter", targetTemp:24,
+  wallLayers:[{id:"brick",thickness:0.2}],green:false,
+  windows:{east:{size:0,glass:"single"},south:{size:0,glass:"single"},west:{size:0,glass:"single"},north:{size:0,glass:"single"}},
+  doors:{east:{enabled:false,material:"wood"},south:{enabled:true,material:"wood"},west:{enabled:false,material:"wood"},north:{enabled:false,material:"wood"}},
+  roofShape:"flat",
+  roof:{flat:emptyZone(),slope:{south:emptyZone(),north:emptyZone()}}
+};
+const $ = function(id){return document.getElementById(id);};
+const clamp = function(v,a,b){return Math.max(a,Math.min(b,v));};
+const rad = function(d){return d*Math.PI/180;};
+const findMat = function(arr,id,fb){return arr.find(function(m){return m.id===id;})||fb;};
+const angleDiff = function(a,b){var d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d;};
+const dirFactor = function(a,b){return Math.max(0,Math.cos(rad(angleDiff(a,b))));};
+const azName = function(az){var n=[[0,"北"],[45,"东北"],[90,"东"],[135,"东南"],[180,"南"],[225,"西南"],[270,"西"],[315,"西北"],[360,"北"]];for(var i=0;i<n.length-1;i++){if(az>=n[i][0]&&az<n[i+1][0])return n[i][1];}return "北";};
+function envOf(s){var c=CLIMATES[s.climate]||CLIMATES.severeCold;return {dT:c[s.season],out:c[s.season],avgW:c.avgW,avgS:c.avgS,wind:s.season==="winter"?c.windW:c.windS,sun:s.season==="winter"?c.sunW:c.sunS,label:c.label};}
+function zonesOf(shape){return shape==="flat"?[{key:"flat",name:"平顶区域"}]:[{key:"south",name:"南侧坡面"},{key:"north",name:"北侧坡面"}];}
+function zoneCfg(s,key){return s.roofShape==="flat"?s.roof.flat:s.roof.slope[key];}
+function zoneSunFactor(key,sun){return key==="flat"?0.75:key==="south"?(0.55+0.45*dirFactor(180,sun.az)):(0.35+0.25*dirFactor(0,sun.az));}
+function zoneSkyFactor(key,sun){return key==="flat"?0.8:key==="south"?(0.6+0.4*dirFactor(180,sun.az)):(0.4+0.25*dirFactor(0,sun.az));}
+/* 严寒冬季绿化失效：落叶后植被层几乎不提供额外保温 */
+function greenEffective(s){return Boolean(s.green)&&!(s.climate==="severeCold"&&s.season==="winter");}
+function wallProperties(layers,greenOn){
+  var r=SURFACE_R,sound=0,totalT=0;
+  layers.forEach(function(l){var m=findMat(WALL_MATERIALS,l.id,WALL_MATERIALS[0]),ratio=l.thickness/STANDARD_T;r+=(1/m.u-SURFACE_R)*ratio;sound+=m.sound*ratio;totalT+=l.thickness;});
+  var u=1/Math.max(0.05,r);
+  return {u:greenOn?u*0.8:u,sound:sound,thickness:totalT,costPerSqm:layers.reduce(function(a,l){return a+findMat(WALL_MATERIALS,l.id,WALL_MATERIALS[0]).price*(l.thickness/STANDARD_T);},0)};
+}
+function makeBaseline(){
+  var b=JSON.parse(JSON.stringify(state));
+  b.wallLayers=[{id:"brick",thickness:STANDARD_T}];b.green=false;
+  FACES.forEach(function(f){b.windows[f.id]={size:0,glass:"single"};b.doors[f.id]={enabled:f.id==="south",material:"wood"};});
+  b.roof={flat:emptyZone(),slope:{south:emptyZone(),north:emptyZone()}};
+  return b;
+}
+
+/* ============================================================
+   三、核心计算 calculateEnergy()
+   ============================================================ */
+/* 未调温时的室内实际温度（自由运行温度）：
+   以当地冬/夏平均气温为基准，叠加太阳得热与围护保温作用；
+   保温越好（等效传热系数越小），冬季越暖、夏季越凉；
+   完全不读取调温设备、目标温度、调温耗电量等任何调温设置。 */
+function unconditionedTemp(Q,gainKwh,env,vent,season){
+  var winter=season==="winter",base=winter?env.avgW:env.avgS;
+  var ua=Q/Math.max(0.001,env.dT);                   // 等效传热系数 W/℃
+  var gainW=Math.max(0,gainKwh)*3000/24;            // 日均太阳得热折算为平均功率（W）
+  var warm=clamp(gainW/Math.max(15,ua),0,14);
+  var cool=clamp(gainW/120,0,8)*(0.35+0.65*clamp(ua/120,0.2,1));
+  var ventCool=vent>=70?2:0;
+  return clamp(winter?base+warm:base+cool-ventCool,-15,42);
+}
+function calculateEnergy(overrides){
+  var s=overrides?Object.assign({},state,overrides):state;
+  var env=envOf(s),dT=env.dT,sun=env.sun,wind=env.wind;
+  var wp=wallProperties(s.wallLayers,greenEffective(s));
+
+  var wallTransfer=0,windowTransfer=0,doorTransfer=0,windowCost=0,doorCost=0;
+  var openingArea=0,windowCount=0,daylight=20,solarGain=0,windward=0;
+  FACES.forEach(function(f){
+    var w=s.windows[f.id],dr=s.doors[f.id];
+    var wa=clamp(Number(w.size)||0,0,10-(dr.enabled?DOOR_AREA:0));
+    var da=dr.enabled?DOOR_AREA:0;
+    wallTransfer+=wp.u*(10-wa-da);openingArea+=wa+da;
+    if(wa>0.05){
+      var gm=findMat(GLASS_MATERIALS,w.glass,GLASS_MATERIALS[0]);
+      windowTransfer+=gm.u*wa;windowCost+=gm.price*wa;windowCount++;
+      var sf=dirFactor(f.az,sun.az);
+      daylight+=15*(wa/4)*(0.5+0.5*sf);solarGain+=wa*sf*sun.hours*0.25;
+    }
+    if(da>0){var dm=findMat(DOOR_MATERIALS,dr.material,DOOR_MATERIALS[0]);doorTransfer+=dm.u*da;doorCost+=dm.price*da;}
+    if(dirFactor(f.az,wind.az)>0.45)windward++;
+  });
+
+  var skyCost=0,skyTransfer=0,skyGain=0,skySolar=0,solarKwh=0,heaterUnits=0,heaterSaving=0;
+  var load={flat:0,south:0,north:0};
+  zonesOf(s.roofShape).forEach(function(z){
+    var cfg=zoneCfg(s,z.key),sf=zoneSunFactor(z.key,sun),skf=zoneSkyFactor(z.key,sun);
+    cfg.skylights.forEach(function(k){
+      var m=findMat(SKY_MATERIALS,k.material,SKY_MATERIALS[0]),a=clamp(Number(k.area)||2,0.5,8);
+      skyCost+=m.price*a;skyTransfer+=m.u*a;skyGain+=a*sun.hours*0.35*skf;
+      skySolar+=a*sun.hours*(m.gen||0)*skf;daylight+=25*(a/2)*(0.5+0.5*skf);
+      load[z.key]+=a*WEIGHTS.sky;
+    });
+    var pa=clamp(Number(cfg.panelArea)||0,0,ROOF_RULES[s.roofShape].panelMax);
+    solarKwh+=pa*sun.hours*0.15*sf;load[z.key]+=pa*WEIGHTS.panel;
+    if(cfg.heater){
+      heaterUnits++;load[z.key]+=WEIGHTS.heater;
+      /* 太阳能热水器按所在屋面日照条件抵扣生活热水/采暖用电，不是发电设备 */
+      heaterSaving+=2.2*clamp(sun.hours/5,0.35,1.2)*sf;
+    }
+    load[z.key]+=cfg.turbines*WEIGHTS.turbine;
+  });
+  var totalTurbines=zonesOf(s.roofShape).reduce(function(a,z){return a+zoneCfg(s,z.key).turbines;},0);
+  var hasHeater=heaterUnits>0;
+
+  var Q=(wallTransfer+windowTransfer+doorTransfer+1.5*15+skyTransfer)*dT;
+  var gain=s.season==="winter"?(solarGain+skyGain)*0.5:(solarGain+skyGain)*0.6;
+  var target=clamp(Number(s.targetTemp)||24,22,26),ua=Q/Math.max(0.001,dT);
+  var outAvg=s.season==="winter"?env.avgW:env.avgS;
+  var demand=s.season==="winter"?Math.max(0,(target-outAvg)*ua*24/3000-gain):Math.max(0,(outAvg-target)*ua*24/3000+gain);
+  var capacity=25,achieved=demand<=capacity?1:capacity/demand; // 设备能力上限（教学近似）
+  var heatKwh=Math.max(0,demand-heaterSaving); // 热水器节省直接抵扣用能，影响保暖/隔热评分
+  daylight=clamp(daylight,0,100);
+  var lightKwh=daylight<60?2:0;
+
+  var openFaces=FACES.filter(function(f){return s.windows[f.id].size>0.05||s.doors[f.id].enabled;}).length;
+  var cross=((s.windows.east.size>0.05&&s.windows.west.size>0.05)||(s.windows.south.size>0.05&&s.windows.north.size>0.05))?12:0;
+  var vent=clamp((openFaces>=2?70:30)+cross+Math.min(15,windward*5),0,100);
+  var freshAirKwh=vent<60?1.5:0;
+
+  var windSpeedFactor=clamp(Math.pow(wind.speed/4,3),0.2,2.2);
+  var windDirFactor=0.45+0.55*dirFactor(0,wind.az); // 风机固定朝北，不再随房屋旋转
+  var windKwh=24*0.1*totalTurbines*windSpeedFactor*windDirFactor;
+  var heaterKwh=heaterSaving;
+  var generation=solarKwh+skySolar+windKwh;
+  var netRaw=heatKwh+lightKwh+freshAirKwh-generation;
+
+  var wallAreaCost=wp.costPerSqm*openingArea;
+  var wallCost=wp.costPerSqm*(WALL_AREA_TOTAL-openingArea)+(s.green?100*(WALL_AREA_TOTAL-openingArea):0);
+  var panelArea=zonesOf(s.roofShape).reduce(function(a,z){return a+Number(zoneCfg(s,z.key).panelArea||0);},0);
+  var panelCost=panelArea*300,heaterCost=hasHeater?800:0,turbineCost=totalTurbines*1000;
+  var cost=wallCost+windowCost+doorCost+skyCost+panelCost+heaterCost+turbineCost;
+  var glassAdded=windowCost+skyCost,glassDelta=glassAdded-wallAreaCost;
+
+  var penalty=0;
+  FACES.forEach(function(f){
+    var w=s.windows[f.id];
+    penalty+=(w.size||0)*Math.max(0,wp.sound-findMat(GLASS_MATERIALS,w.glass,GLASS_MATERIALS[0]).sound)/40*0.45;
+    if(s.doors[f.id].enabled)penalty+=DOOR_AREA*Math.max(0,wp.sound-findMat(DOOR_MATERIALS,s.doors[f.id].material,DOOR_MATERIALS[0]).sound)/40*0.45;
+  });
+  var soundDb=clamp(wp.sound-penalty-totalTurbines*8,15,75);
+  var soundScore=clamp((soundDb-20)/50*100,0,100);
+
+  var rule=ROOF_RULES[s.roofShape];
+  var overloaded=s.roofShape==="flat"?load.flat>rule.usable*rule.limit:(load.south>rule.usable*rule.limit||load.north>rule.usable*rule.limit);
+  var freeTemp=unconditionedTemp(Q,gain,env,vent,s.season);
+  var temp=clamp(freeTemp+(target-freeTemp)*achieved,-15,42);
+  var used={flat:0,south:0,north:0},remain={flat:0,south:0,north:0};
+  zonesOf(s.roofShape).forEach(function(z){
+    var cfg=zoneCfg(s,z.key);
+    used[z.key]=Number(cfg.panelArea||0)+cfg.skylights.reduce(function(a,k){return a+(Number(k.area)||0);},0)+(cfg.heater?2:0)+cfg.turbines*1;
+    remain[z.key]=Math.max(0,ROOF_RULES[s.roofShape].usable-used[z.key]);
+  });
+
+  return {Q:Q,heatKwh:heatKwh,lightKwh:lightKwh,freshAirKwh:freshAirKwh,daylight:daylight,vent:vent,windward:windward,
+    solarKwh:solarKwh+skySolar,windKwh:windKwh,heaterKwh:heaterKwh,heaterCount:heaterUnits,generation:generation,net:Math.max(0,netRaw),surplus:netRaw<0,
+    cost:cost,glassAdded:glassAdded,wallAreaCost:wallAreaCost,glassDelta:glassDelta,soundDb:soundDb,soundScore:soundScore,
+    load:load,used:used,remain:remain,overloaded:overloaded,wp:wp,temp:temp,freeTemp:freeTemp,targetTemp:target,achieved:achieved,demand:demand,avgOut:s.season==="winter"?env.avgW:env.avgS,panelArea:panelArea,windowCount:windowCount,greenOn:greenEffective(s)};
+}
+function getPayback(cur){
+  var base=calculateEnergy(makeBaseline());
+  var saved=(base.heatKwh+base.lightKwh+base.freshAirKwh)-cur.net;
+  if(saved<=0.01)return {years:null,annual:0,saved:saved};
+  var annual=saved*365*ELECTRICITY_PRICE;
+  return {years:cur.cost/annual,annual:annual,saved:saved};
+}
+
+/* ============================================================
+   四、界面构建
+   ============================================================ */
+function tag(level){var c=level==="高"?"hi":level==="中"?"mid":"low";return '<span class="tag '+c+'">保温'+level+'</span>';}
+function levelOf(u){return u<=0.6?"高":u<=1.5?"中":"低";}
+function buildLayers(){
+  $("layerList").innerHTML=state.wallLayers.map(function(l,i){
+    var m=findMat(WALL_MATERIALS,l.id,WALL_MATERIALS[0]);
+    return '<div class="card" data-layer="'+i+'"><b>第 '+(i+1)+' 层 · '+m.name+tag(levelOf(m.u))+'</b>'+
+      '<div class="row"><select aria-label="第'+(i+1)+'层材料" data-act="mat">'+WALL_MATERIALS.map(function(x){return '<option value="'+x.id+'" '+(x.id===l.id?"selected":"")+'>'+x.name+'（¥'+x.price+'/㎡）</option>';}).join("")+'</select><button class="linkbtn" type="button" data-act="del">移除</button></div>'+
+      '<div class="range-head"><span>厚度</span><output>'+(l.thickness*100).toFixed(0)+' cm</output></div><input type="range" min="0.1" max="0.5" step="0.05" value="'+l.thickness+'" data-act="thick" aria-label="第'+(i+1)+'层厚度" /></div>';
+  }).join("");
+  $("layerList").querySelectorAll(".card").forEach(function(card){
+    var i=Number(card.getAttribute("data-layer"));
+    card.querySelector('[data-act="mat"]').addEventListener("change",function(e){state.wallLayers[i].id=e.target.value;refresh(true);});
+    card.querySelector('[data-act="del"]').addEventListener("click",function(){if(state.wallLayers.length>1){state.wallLayers.splice(i,1);refresh(true);}});
+    var rg=card.querySelector('[data-act="thick"]');
+    rg.addEventListener("input",function(){state.wallLayers[i].thickness=Number(rg.value);card.querySelector("output").textContent=(rg.value*100).toFixed(0)+" cm";refresh(false);});
+  });
+}
+/* 门窗新规则下每面墙的窗户面积上限：有门时 3.5㎡，其余 6㎡，保证模型比例真实 */
+function maxWinArea(faceId,hasDoor){return hasDoor?3.5:6;}
+function buildFaces(){
+  $("faceList").innerHTML=FACES.map(function(f){
+    var w=state.windows[f.id],dr=state.doors[f.id],max=maxWinArea(f.id,dr.enabled);
+    w.size=clamp(w.size,0,max);
+    return '<div class="card"><b>'+f.name+'</b>'+
+      '<div class="range-head"><span>窗户面积（上限 '+max+'㎡）</span><output id="wo-'+f.id+'">'+w.size.toFixed(1)+' ㎡</output></div>'+
+      '<input type="range" id="wr-'+f.id+'" min="0" max="'+max+'" step="0.1" value="'+w.size+'" aria-label="'+f.name+'窗户面积" />'+
+      '<div class="row"><select id="wg-'+f.id+'" aria-label="'+f.name+'窗户材质">'+GLASS_MATERIALS.map(function(g){return '<option value="'+g.id+'" '+(g.id===w.glass?"selected":"")+'>'+g.name+'（¥'+g.price+'/㎡）</option>';}).join("")+'</select></div>'+
+      '<div class="divider"></div><label class="switch"><input type="checkbox" id="de-'+f.id+'" '+(dr.enabled?"checked":"")+' /> 有门（0.9m × 2.05m）</label>'+
+      '<div class="row"><select id="dm-'+f.id+'" aria-label="'+f.name+'门材质" '+(dr.enabled?"":"disabled")+'>'+DOOR_MATERIALS.map(function(g){return '<option value="'+g.id+'" '+(g.id===dr.material?"selected":"")+'>'+g.name+'（¥'+g.price+'/㎡）</option>';}).join("")+'</select></div></div>';
+  }).join("");
+  FACES.forEach(function(f){
+    var wr=$("wr-"+f.id);wr.addEventListener("input",function(){state.windows[f.id].size=Number(wr.value);$("wo-"+f.id).textContent=Number(wr.value).toFixed(1)+" ㎡";refresh(false);});
+    $("wg-"+f.id).addEventListener("change",function(e){state.windows[f.id].glass=e.target.value;refresh(false);});
+    $("de-"+f.id).addEventListener("change",function(e){state.doors[f.id].enabled=e.target.checked;refresh(true);});
+    $("dm-"+f.id).addEventListener("change",function(e){state.doors[f.id].material=e.target.value;refresh(false);});
+  });
+}
+function buildRoofZones(){
+  $("roofZones").innerHTML=zonesOf(state.roofShape).map(function(z){
+    var cfg=zoneCfg(state,z.key);
+    var skies=cfg.skylights.map(function(k,i){
+      return '<li><div class="range-head"><span>天窗 '+(i+1)+'</span><b>'+k.area.toFixed(1)+'㎡</b></div><input type="range" min="0.5" max="8" step="0.1" value="'+k.area+'" data-zone="'+z.key+'" data-sky="'+i+'" aria-label="'+z.name+'天窗'+i+'" />'+
+        '<div class="row"><select data-skymat="'+z.key+'" data-idx="'+i+'" aria-label="天窗材质">'+SKY_MATERIALS.map(function(m){return '<option value="'+m.id+'" '+(m.id===k.material?"selected":"")+'>'+m.name+'</option>';}).join("")+'</select><button class="linkbtn" type="button" data-skydel="'+z.key+'" data-idx="'+i+'">移除</button></div></li>';
+    }).join("");
+    return '<div class="zone"><h4>'+z.name+'</h4>'+
+      '<div class="range-head"><span>光伏板总面积</span><output>'+cfg.panelArea.toFixed(1)+' ㎡</output></div>'+
+      '<input type="range" min="0" max="'+ROOF_RULES[state.roofShape].panelMax+'" step="0.5" value="'+cfg.panelArea+'" data-zone="'+z.key+'" data-panel="1" aria-label="'+z.name+'光伏面积" />'+
+      '<div class="divider"></div><b>天窗</b><ul class="list">'+skies+'</ul><button class="btn secondary" type="button" data-addsky="'+z.key+'">+ 添加天窗</button>'+
+      '<div class="divider"></div><label class="switch"><input type="checkbox" data-heater="'+z.key+'" '+(cfg.heater?"checked":"")+' /> 太阳能热水器</label>'+
+      '<p class="hint">按日照时长与朝向每天抵扣约 0.5~2.2 kWh 热水/采暖用电，已计入能耗、净耗电与回本计算。</p>'+
+      '<div class="divider"></div><div class="row"><span class="mini">风机（数量不限）</span><div class="stepper"><button type="button" data-wind="-1" data-zone="'+z.key+'" aria-label="减少风机">−</button><span class="mini">'+cfg.turbines+' 台</span><button type="button" data-wind="1" data-zone="'+z.key+'" aria-label="增加风机">+</button></div></div></div>';
+  }).join("");
+  $("roofZones").querySelectorAll("[data-panel]").forEach(function(el){el.addEventListener("input",function(){zoneCfg(state,el.getAttribute("data-zone")).panelArea=Number(el.value);el.previousElementSibling.querySelector("output").textContent=Number(el.value).toFixed(1)+" ㎡";refresh(false);});});
+  $("roofZones").querySelectorAll("[data-sky]").forEach(function(el){el.addEventListener("input",function(){zoneCfg(state,el.getAttribute("data-zone")).skylights[Number(el.getAttribute("data-sky"))].area=Number(el.value);refresh(false);});});
+  $("roofZones").querySelectorAll("[data-skymat]").forEach(function(el){el.addEventListener("change",function(){zoneCfg(state,el.getAttribute("data-skymat")).skylights[Number(el.getAttribute("data-idx"))].material=el.value;refresh(false);});});
+  $("roofZones").querySelectorAll("[data-skydel]").forEach(function(el){el.addEventListener("click",function(){zoneCfg(state,el.getAttribute("data-skydel")).skylights.splice(Number(el.getAttribute("data-idx")),1);refresh(true);});});
+  $("roofZones").querySelectorAll("[data-addsky]").forEach(function(el){el.addEventListener("click",function(){var z=el.getAttribute("data-addsky");if(zoneCfg(state,z).skylights.length<3){zoneCfg(state,z).skylights.push({area:2,material:"normal"});refresh(true);}});});
+  $("roofZones").querySelectorAll("[data-heater]").forEach(function(el){el.addEventListener("change",function(e){zoneCfg(state,el.getAttribute("data-heater")).heater=e.target.checked;refresh(false);});});
+  $("roofZones").querySelectorAll("[data-wind]").forEach(function(el){el.addEventListener("click",function(){var z=el.getAttribute("data-zone"),n=Number(el.getAttribute("data-wind"));var cfg=zoneCfg(state,z);cfg.turbines=Math.max(0,cfg.turbines+n);refresh(true);});});
+}
+function syncControls(){
+  $("climate").value=state.climate;
+  $("targetTemp").value=state.targetTemp;
+  $("targetOut").textContent=Number(state.targetTemp).toFixed(1)+" ℃";
+  $("testBtn").textContent=state.season==="winter"?"冬季测试":"夏季测试";
+  $("greenWall").checked=state.green;
+  $("greenNote").textContent=state.climate==="severeCold"&&state.season==="winter"
+    ?"⚠ 严寒冬季叶片落叶，绿化保温加成当前失效，造价仍计入。"
+    :(state.green?"✔ 当前绿化保温加成生效（传热 ×0.8）。":"勾选后保温提升 20%，造价 ¥100/㎡；严寒冬季会失效。");
+  $("thickText").textContent="共 "+wallProperties(state.wallLayers,greenEffective(state)).thickness.toFixed(2)+" m";
+  $("roofShape").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-shape")===state.roofShape));});
+  $("roofRule").textContent=ROOF_RULES[state.roofShape].label;
+  var env=envOf(state);
+  $("envBadge").textContent=(state.season==="winter"?"冬季":"夏季")+" · "+azName(env.wind.az)+"风 "+env.wind.speed+"m/s · 太阳偏"+azName(env.sun.az)+" "+env.sun.hours+"h";
+}
+function updateDataPanel(r){
+  $("budgetLimit").textContent=BUDGET;$("costValue").textContent=Math.round(r.cost);
+  var pct=clamp(r.cost/BUDGET*100,0,100);$("budgetFill").style.width=pct+"%";$("budgetFill").style.backgroundColor=r.cost>BUDGET?"var(--danger)":"var(--accent)";
+  $("budgetAlert").hidden=r.cost<=BUDGET;if(r.cost>BUDGET)$("budgetAlert").textContent="超出预算 ¥"+Math.round(r.cost-BUDGET);
+  $("glassDelta").className="delta "+(r.glassDelta>0?"up":"down");
+  $("glassDelta").innerHTML="玻璃/天窗 +¥"+Math.round(r.glassAdded)+" ｜ 墙体减少 −¥"+Math.round(r.wallAreaCost)+" ｜ 总成本"+(r.glassDelta>0?"上升 +¥":"下降 −¥")+Math.round(Math.abs(r.glassDelta));
+  var pb=getPayback(r);$("paybackValue").textContent=pb.years?pb.years.toFixed(1)+" 年":"无法回本";
+  $("paybackNote").textContent=pb.years?"每年节省约 ¥"+Math.round(pb.annual)+"（省电 "+pb.saved.toFixed(1)+" kWh/天）":"当前方案能耗未低于基础房";
+  $("heatValue").textContent=r.heatKwh.toFixed(1);$("lightValue").textContent=r.lightKwh.toFixed(1);$("freshValue").textContent=r.freshAirKwh.toFixed(1);
+  $("netValue").innerHTML=r.surplus?'0 <small>kWh/天（余电入网）</small>':r.net.toFixed(1)+' <small>kWh/天</small>';
+  $("generationText").textContent="光伏+发电玻璃 "+r.solarKwh.toFixed(1)+" + 风机 "+r.windKwh.toFixed(1)+" = "+r.generation.toFixed(1)+" kWh/天"+(r.heaterCount?" · 热水器已启用，抵扣 "+r.heaterKwh.toFixed(1)+" kWh/天":" · 热水器未启用");
+  var tp=clamp((r.temp+15)/57*100,0,100);$("thermoMercury").style.height="calc("+tp+"% - 6px)";
+  var ok=r.temp>=18&&r.temp<=26;$("thermoMercury").style.backgroundColor=ok?"var(--accent)":"var(--danger)";$("tempValue").textContent=r.temp.toFixed(1)+"℃";
+  $("tempCaption").textContent="自然温度 "+r.freeTemp.toFixed(1)+"℃ · 目标 "+r.targetTemp.toFixed(1)+"℃ · 室外均温 "+r.avgOut.toFixed(1)+"℃";
+  $("comfortText").className="mini "+(ok?"comfort":"uncomfort");$("comfortText").textContent=(ok?"✔ 达到舒适区":state.season==="summer"?"✖ 偏热":"✖ 偏冷")+" · 设备达成 "+(r.achieved*100).toFixed(0)+"%";
+  function meter(f,v,val,n,note){$(v).textContent=val+" / 100";$(f).style.width=val+"%";$(f).style.backgroundColor=val<60?"#f59e0b":val>90?"#dc2626":"var(--accent)";if(n){$(n).textContent=note;$(n).className="meter-note "+(val<60||val>90?"uncomfort":"comfort");}}
+  meter("daylightFill","daylightValue",r.daylight,"daylightNote",r.daylight>90?"太刺眼（需遮阳）":r.daylight<60?"太暗（需开灯）":"采光适宜");
+  meter("ventFill","ventValue",r.vent,"ventNote",r.vent<60?"通风不足：新风系统已耗电":"通风良好 · 迎风面 "+r.windward+" 个");
+  $("soundValue").textContent=r.soundDb.toFixed(0)+" dB";$("soundFill").style.width=r.soundScore+"%";$("soundFill").style.backgroundColor=r.soundScore<50?"var(--danger)":r.soundScore<75?"#f59e0b":"var(--accent)";
+  $("soundNote").textContent="隔音得分 "+r.soundScore.toFixed(0)+(r.windKwh>0?" · 已计入风机噪声":"");
+  var rule=ROOF_RULES[state.roofShape],l=r.load;
+  var txt=state.roofShape==="flat"
+    ?"当前 "+Math.round(l.flat)+" / "+(rule.usable*rule.limit)+" kg ｜ 已用 "+r.used.flat.toFixed(1)+"㎡ · 剩余 "+r.remain.flat.toFixed(1)+"㎡"
+    :"南 "+Math.round(l.south)+" / "+(rule.usable*rule.limit)+" kg（剩余 "+r.remain.south.toFixed(1)+"㎡）｜ 北 "+Math.round(l.north)+" / "+(rule.usable*rule.limit)+" kg（剩余 "+r.remain.north.toFixed(1)+"㎡）";
+  $("loadInfo").innerHTML='<div class="mini" style="color:'+(r.overloaded?"var(--danger)":"var(--accent)")+';font-weight:700">'+(r.overloaded?"⚠ 屋顶超载，请减轻或改平顶":"✔ 承重正常")+' · '+txt+'</div>';
+  $("overloadAlert").hidden=!r.overloaded;
+  if(r.overloaded)$("overloadAlert").textContent="⚠ 屋顶超载：请减少光伏/天窗/风机，或改用平顶与更轻的设备！";
+  var sum=calculateEnergy({season:"summer"}),win=calculateEnergy({season:"winter"});
+  var costScore=r.cost<=25000?100:clamp(100-(r.cost-25000)/5000*20,0,100); // ≤2.5万满分，3万=80，其余线性折算
+  var scores=[["夏季隔热",clamp(100-sum.heatKwh*2.2,0,100)],["冬季保暖",clamp(100-win.heatKwh*1.8,0,100)],["采光",r.daylight],["通风",r.vent],["隔音",r.soundScore],["总体节能",clamp(100-r.net*4,0,100)],["成本控制",costScore]];
+  var overall=scores.reduce(function(a,x){return a+x[1];},0)/scores.length;
+  $("scores").innerHTML=scores.map(function(x){return '<div class="score-row"><span>'+x[0]+'</span><div class="meter-track"><div class="meter-fill" style="width:'+x[1].toFixed(0)+'%;background:'+(x[1]<50?"var(--danger)":x[1]<75?"#f59e0b":"var(--accent)")+'"></div></div><strong>'+x[1].toFixed(0)+'</strong></div>';}).join("")+'<div class="mini" style="text-align:right">综合 '+overall.toFixed(0)+' 分 · 成本≤¥25000 满分，¥30000 为 80 分</div>';
+  var h=state.roofShape==="flat"?WALL_TOP+0.12:WALL_TOP+0.55+Math.tan(ROOF_TILT)*2.9+0.06;
+  $("dimL").textContent="5.00 m";$("dimW").textContent="5.00 m";$("dimH").textContent=h.toFixed(2)+" m";
+  $("dimT").textContent=(r.wp.thickness*100).toFixed(0)+" cm";
+  $("dimGeo").textContent=(state.roofShape==="flat"?ROOF_RULES.flat.geo:ROOF_RULES.slope.geo*2).toFixed(1)+" ㎡";
+  $("dimUse").textContent=(state.roofShape==="flat"?ROOF_RULES.flat.usable:ROOF_RULES.slope.usable*2)+" ㎡";
+}
+function refresh(rebuild){
+  if(rebuild!==false){buildLayers();buildFaces();buildRoofZones();}
+  syncControls();var r=calculateEnergy();updateDataPanel(r);
+  if(threeReady){rebuildHouse();updateSunAndWind();}
+}
+
+/* 事件绑定 */
+document.querySelectorAll(".acc-trigger").forEach(function(b){b.addEventListener("click",function(){var e=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!e));$(b.getAttribute("aria-controls")).hidden=e;});});
+$("targetTemp").addEventListener("input",function(e){state.targetTemp=Number(e.target.value);$("targetOut").textContent=state.targetTemp.toFixed(1)+" ℃";refresh(false);});
+$("climate").addEventListener("change",function(e){state.climate=e.target.value;refresh(true);});
+$("testBtn").addEventListener("click",function(){state.season=state.season==="winter"?"summer":"winter";refresh(false);});
+$("addLayer").addEventListener("click",function(){if(state.wallLayers.length<3){state.wallLayers.push({id:"aerated",thickness:0.15});refresh(true);}});
+$("greenWall").addEventListener("change",function(e){state.green=e.target.checked;refresh(true);});
+$("roofShape").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.roofShape=b.getAttribute("data-shape");refresh(true);});});
+
+/* 导入导出（兼容 v2 旧文件） */
+/* 导出文件名：由“班级-设计者姓名”组合生成，清洗文件系统非法字符并做空值回退 */
+function exportFileName(){
+  var clean=function(v){return String(v||"").trim().replace(/[\\/:*?"<>|]/g,"").slice(0,40);};
+  var author=clean($("exportAuthor").value)||"设计者",cls=clean($("exportClass").value)||"班级";
+  return cls+"-"+author+".json";
+}
+function updateExportPreview(){$("exportFname").textContent=exportFileName();}
+function openExportModal(){$("exportModal").setAttribute("aria-hidden","false");$("exportClass").focus();updateExportPreview();}
+function closeExportModal(){$("exportModal").setAttribute("aria-hidden","true");}
+$("exportBtn").addEventListener("click",openExportModal);
+$("exportCancel").addEventListener("click",closeExportModal);
+$("exportModal").addEventListener("click",function(e){if(e.target===$("exportModal"))closeExportModal();});
+$("exportClass").addEventListener("input",updateExportPreview);
+$("exportAuthor").addEventListener("input",updateExportPreview);
+$("exportDownload").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=exportFileName();document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  closeExportModal();
+});
+$("importBtn").addEventListener("click",function(){$("importFile").click();});
+$("importFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];if(!file)return;var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(String(reader.result));if(!d||typeof d!=="object")throw 0;
+      if(CLIMATES[d.climate])state.climate=d.climate;
+      state.season=(d.season==="summer"||d.season==="winter")?d.season:"winter";
+      state.targetTemp=clamp(Number(d.targetTemp)||24,22,26);
+      if(Array.isArray(d.wallLayers)&&d.wallLayers.length){state.wallLayers=d.wallLayers.slice(0,3).map(function(l){return {id:findMat(WALL_MATERIALS,l.id,WALL_MATERIALS[0]).id,thickness:clamp(Number(l.thickness)||0.2,0.1,0.5)};});}
+      else if(d.wall){state.wallLayers=[{id:findMat(WALL_MATERIALS,d.wall,WALL_MATERIALS[0]).id,thickness:0.2}];}
+      state.green=Boolean(d.green);
+      FACES.forEach(function(f){
+        var dr=d.doors&&d.doors[f.id];state.doors[f.id].enabled=dr?Boolean(dr.enabled!==undefined?dr.enabled:(dr.size>0)):(f.id==="south");
+        if(dr&&dr.material)state.doors[f.id].material=findMat(DOOR_MATERIALS,dr.material,DOOR_MATERIALS[0]).id;
+        var w=d.windows&&d.windows[f.id];if(w){state.windows[f.id].size=clamp(Number(w.size)||0,0,maxWinArea(f.id,state.doors[f.id].enabled));state.windows[f.id].glass=findMat(GLASS_MATERIALS,w.glass,GLASS_MATERIALS[0]).id;}
+      });
+      if(d.roofShape==="flat"||d.roofShape==="slope")state.roofShape=d.roofShape;
+      function readZone(src){var z=emptyZone();if(!src)return z;z.panelArea=clamp(Number(src.panelArea)||0,0,ROOF_RULES[state.roofShape].panelMax);if(Array.isArray(src.skylights))z.skylights=src.skylights.slice(0,3).map(function(k){return {area:clamp(Number(k.area)||2,0.5,8),material:findMat(SKY_MATERIALS,k.material,SKY_MATERIALS[0]).id};});z.heater=Boolean(src.heater);z.turbines=Math.max(0,Number(src.turbines)||0);return z;}
+      if(d.roof){state.roof={flat:readZone(d.roof.flat),slope:{south:readZone(d.roof.slope&&d.roof.slope.south),north:readZone(d.roof.slope&&d.roof.slope.north)}};}
+      else{
+        state.roof={flat:emptyZone(),slope:{south:emptyZone(),north:emptyZone()}};
+        var pa=Array.isArray(d.panels)?d.panels.reduce(function(a,p){return a+(Number(p.area||p)||0);},0):0;
+        state.roof.flat.panelArea=clamp(pa,0,ROOF_RULES[state.roofShape].panelMax);state.roof.flat.heater=Boolean(d.heater);state.roof.flat.turbines=Math.max(0,Number(d.turbines)||0);
+        var nsk=Array.isArray(d.skylights)?d.skylights.length:(Number(d.skylights)||0);
+        for(var i=0;i<Math.min(3,nsk);i++)state.roof.flat.skylights.push({area:2,material:"normal"});
+      }
+      /* 旧版本数据可能只用顶层 heater 记录热水器：按当前屋顶区域补回，避免导入后不显示/不生效 */
+      if(Boolean(d.heater||d.solarHeater)&&!zonesOf(state.roofShape).some(function(z){return zoneCfg(state,z.key).heater;})){
+        zonesOf(state.roofShape).forEach(function(z){zoneCfg(state,z.key).heater=true;});
+      }
+      $("importError").textContent="";refresh(true);
+    }catch(err){$("importError").textContent="导入失败：JSON 格式不正确。";}
+    e.target.value="";
+  };reader.readAsText(file);
+});
+
+/* ============================================================
+   五、Three.js：太阳、风、屋顶与模型
+   ============================================================ */
+var threeReady=false;
+var scene,camera,renderer,controls,houseGroup,wallsGroup,roofGroup,propsGroup;
+var sunMesh,sunLight,windPoints,windDir={x:-1,z:0};
+function initThree(){
+  if(typeof THREE==="undefined"||(typeof THREE.OrbitControls==="undefined"&&typeof OrbitControls==="undefined")){$("fallback").style.display="grid";return;}
+  var wrap=$("canvasWrap");scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf2ef);
+  camera=new THREE.PerspectiveCamera(45,wrap.clientWidth/wrap.clientHeight,0.1,100);camera.position.set(8,6,9);
+  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(wrap.clientWidth,wrap.clientHeight);wrap.appendChild(renderer.domElement);
+  var C=(typeof OrbitControls!=="undefined")?OrbitControls:THREE.OrbitControls;controls=new C(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.target.set(0,1.2,0);controls.maxPolarAngle=Math.PI/2.05;controls.minDistance=5;controls.maxDistance=25;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb8c6bb,.8));
+  sunLight=new THREE.DirectionalLight(0xfff5e1,.95);scene.add(sunLight);
+  sunMesh=new THREE.Mesh(new THREE.SphereGeometry(.42,20,20),new THREE.MeshBasicMaterial({color:0xffd54f}));scene.add(sunMesh);
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0xdce9e0,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;scene.add(ground);
+  scene.add(new THREE.GridHelper(40,40,0xa9c4b4,0xcbdcd1));
+  var base=new THREE.Mesh(new THREE.BoxGeometry(5.6,.18,5.6),new THREE.MeshStandardMaterial({color:0x9aa5a1}));base.position.y=.02;scene.add(base);
+  houseGroup=new THREE.Group();wallsGroup=new THREE.Group();roofGroup=new THREE.Group();propsGroup=new THREE.Group();houseGroup.add(wallsGroup,roofGroup,propsGroup);scene.add(houseGroup);
+  initWind();window.addEventListener("resize",onResize);
+  threeReady=true;rebuildHouse();updateSunAndWind();animate();
+}
+function initWind(){
+  var n=70,pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=.3+Math.random()*4;pos[i*3+2]=(Math.random()-.5)*18;}
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  windPoints=new THREE.Points(g,new THREE.PointsMaterial({color:0x38bdf8,size:.12,transparent:true,opacity:.75}));
+  scene.add(windPoints);
+}
+function updateSunAndWind(){
+  if(!threeReady)return;
+  var env=envOf(state),az=env.sun.az,el=state.season==="winter"?25:58,R=12;
+  var x=R*Math.sin(rad(az))*Math.cos(rad(el)),z=-R*Math.cos(rad(az))*Math.cos(rad(el)),y=R*Math.sin(rad(el));
+  sunMesh.position.set(x,y,z);sunLight.position.set(x,y,z);
+  var wAz=env.wind.az+180,dx=Math.sin(rad(wAz)),dz=-Math.cos(rad(wAz)),len=Math.sqrt(dx*dx+dz*dz)||1;
+  windDir.x=dx/len;windDir.z=dz/len;
+}
+function onResize(){if(!threeReady)return;var w=$("canvasWrap");camera.aspect=w.clientWidth/w.clientHeight;camera.updateProjectionMatrix();renderer.setSize(w.clientWidth,w.clientHeight);}
+function disposeGroup(g){while(g.children.length){var o=g.children.pop();o.traverse(function(c){if(c.geometry)c.geometry.dispose();if(c.material){if(Array.isArray(c.material))c.material.forEach(function(m){m.dispose();});else c.material.dispose();}});}}
+function openingPath(shape,cx,cy,w,h){var p=new THREE.Path();p.moveTo(cx-w/2,cy-h/2);p.lineTo(cx-w/2,cy+h/2);p.lineTo(cx+w/2,cy+h/2);p.lineTo(cx+w/2,cy-h/2);p.closePath();shape.holes.push(p);}
+function makeWall(faceId){
+  var W=5,H=2.4,w=state.windows[faceId],dr=state.doors[faceId];
+  var wa=clamp(Number(w.size)||0,0,maxWinArea(faceId,dr.enabled)),da=dr.enabled?DOOR_AREA:0;
+  var shape=new THREE.Shape();shape.moveTo(0,0);shape.lineTo(W,0);shape.lineTo(W,H);shape.lineTo(0,H);shape.closePath();
+  /* 新定位规则：门偏置左侧（x 0.65~1.55m），窗偏置右侧（x 2.0~4.8m），水平净距 ≥0.45m，互不遮挡 */
+  var dw=0,dh=0,dx=dr.enabled?3.4:2.5,dy=1.38;
+  if(wa>.05){dw=clamp(W*Math.sqrt(wa/10),.5,dr.enabled?2.8:4.4);dh=clamp(wa/Math.max(.5,dw),.5,dr.enabled?1.2:1.6);openingPath(shape,dx,dy,dw,dh);}
+  var pw=0,ph=0,px=1.1,py=1.045;
+  if(da>0){pw=DOOR_W;ph=DOOR_H;openingPath(shape,px,py,pw,ph);}
+  var group=new THREE.Group(),wp=wallProperties(state.wallLayers,greenEffective(state)),z=0;
+  state.wallLayers.forEach(function(l){
+    var m=findMat(WALL_MATERIALS,l.id,WALL_MATERIALS[0]),d=.16*(l.thickness/STANDARD_T);
+    var col=new THREE.Color(m.color);if(greenEffective(state))col.lerp(new THREE.Color(0x3f9b52),.75);
+    var mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:col,roughness:.85}));
+    mesh.position.z=z;group.add(mesh);z+=d;
+  });
+  var outer=Math.max(.16,wp.thickness*.8);
+  if(wa>.05){
+    var gm=findMat(GLASS_MATERIALS,w.glass,GLASS_MATERIALS[0]);
+    var glass=new THREE.Mesh(new THREE.PlaneGeometry(dw,dh),new THREE.MeshStandardMaterial({color:gm.id==="lowe"?0x7dd3fc:gm.id==="double"?0x93c5fd:0xbfdbfe,transparent:true,opacity:.62,side:THREE.DoubleSide}));
+    glass.position.set(dx,dy,outer+.015);group.add(glass);
+    var fr=new THREE.Mesh(new THREE.BoxGeometry(dw+.08,dh+.08,.02),new THREE.MeshStandardMaterial({color:0x6b4a32}));fr.position.set(dx,dy,outer);group.add(fr);
+  }
+  if(da>0){
+    var dm=findMat(DOOR_MATERIALS,dr.material,DOOR_MATERIALS[0]);
+    var door=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,DOOR_D),new THREE.MeshStandardMaterial({color:dm.id==="aluminum"?0x94a3b8:dm.id==="insulated"?0xca8a4b:0x8b5a2b}));
+    door.position.set(px,py,outer+.01);group.add(door);
+  }
+  var place={east:{p:[2.5-outer/2,.11,-2.5],r:-Math.PI/2},south:{p:[2.5,.11,2.5-outer/2],r:Math.PI},west:{p:[-2.5+outer/2,.11,2.5],r:Math.PI/2},north:{p:[-2.5,.11,-2.5+outer/2],r:0}};
+  var q=place[faceId];group.position.set(q.p[0],q.p[1],q.p[2]);group.rotation.y=q.r;return group;
+}
+/* 坡顶表面高度：沿坡面线性变化（屋脊高、檐口低），保证部件真正坐在斜面上；
+   屋面两片中心 z=±1.33、倾角 ±ROOF_TILT，高度随 |z| 减小而升高，不能用 abs 镜像折返。 */
+function surfaceY(key,z){
+  if(key==="flat")return WALL_TOP+.12;
+  var side=key==="south"?1:-1;
+  /* 屋面中线在 z=side*1.33，屋脊靠近 z=0、檐口靠近 |z|=2.9；
+     沿世界 z 线性变化：y = 中线高度 + tan(倾角)·(1.33 - side·z) */
+  return WALL_TOP+.55+.06-Math.tan(ROOF_TILT)*(side*z-1.33);
+}
+/* 部件与所在屋面共用倾角，保证朝向与坡度一致 */
+function roofTilt(key){return state.roofShape==="flat"?0:(key==="south"?ROOF_TILT:-ROOF_TILT);}
+function buildRoof(){
+  disposeGroup(roofGroup);
+  if(state.roofShape==="flat"){
+    var slab=new THREE.Mesh(new THREE.BoxGeometry(5.7,.14,5.7),new THREE.MeshStandardMaterial({color:0x64748b}));
+    slab.position.set(0,WALL_TOP+.05,0);roofGroup.add(slab);return;
+  }
+  [-1,1].forEach(function(side){
+    var p=new THREE.Mesh(new THREE.BoxGeometry(5.8,.12,3.15),new THREE.MeshStandardMaterial({color:0x7f1d1d}));
+    p.position.set(0,WALL_TOP+.55,side*1.33);p.rotation.x=side*ROOF_TILT;roofGroup.add(p);
+  });
+  /* 封闭东西两侧山墙：三角形墙体填补坡顶下方空隙 */
+  var tri=new THREE.Shape();tri.moveTo(-2.9,WALL_TOP);tri.lineTo(2.9,WALL_TOP);tri.lineTo(0,WALL_TOP+1.05);tri.closePath();
+  [-1,1].forEach(function(s){
+    var g=new THREE.Mesh(new THREE.ExtrudeGeometry(tri,{depth:.12,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0xb45a42,roughness:.9}));
+    g.rotation.y=Math.PI/2;g.position.x=s*2.9;roofGroup.add(g);
+  });
+}
+function rebuildHouse(){
+  if(!threeReady)return;
+  disposeGroup(wallsGroup);disposeGroup(propsGroup);buildRoof();
+  FACES.forEach(function(f){wallsGroup.add(makeWall(f.id));});
+  zonesOf(state.roofShape).forEach(function(z){
+    var cfg=zoneCfg(state,z.key),sg=z.key==="south"?1:-1,zPos=state.roofShape==="flat"?0:sg*1.55;
+    var baseY=surfaceY(z.key,zPos);
+    var tilt=roofTilt(z.key);
+    if(cfg.panelArea>0){
+      /* 按 4㎡ 模块拆分布置：模块长宽来自真实面积，16㎡ 不会视觉缩小 */
+      var n=Math.max(1,Math.ceil(cfg.panelArea/4)),A=cfg.panelArea/n;
+      var w=Math.sqrt(A*2),d=Math.sqrt(A/2);
+      for(var pi=0;pi<n;pi++){
+        var col=pi%2,row=Math.floor(pi/2);
+        /* 光伏带放在靠檐口一侧，与靠屋脊的采光带错开，避免天窗被光伏遮挡 */
+        var zc=state.roofShape==="flat"?(-1.15+row*2.3):sg*(1.9+row*.85);
+        var panel=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),new THREE.MeshStandardMaterial({color:0x1e3a8a,metalness:.45,roughness:.35}));
+        panel.rotation.x=tilt;panel.position.set(-1.35+col*2.7,surfaceY(z.key,zc)+.12,zc);propsGroup.add(panel);
+      }
+    }
+    /* 天窗：排在靠屋脊的独立采光带，尺寸足够可见；沿 x 均分，最多 3 个互不重叠 */
+    var skyCount=cfg.skylights.length;
+    cfg.skylights.forEach(function(k,i){
+      var m=findMat(SKY_MATERIALS,k.material,SKY_MATERIALS[0]),col=m.id==="solar"?0x7c3aed:m.id==="lowe"?0x38bdf8:0x7dd3fc;
+      var sz=clamp(Math.sqrt(k.area)*.32,.6,1.05);
+      var mesh=new THREE.Mesh(new THREE.BoxGeometry(sz,.09,sz),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45}));
+      var frame=new THREE.Mesh(new THREE.BoxGeometry(sz+.12,.05,sz+.12),new THREE.MeshStandardMaterial({color:0x334155}));
+      /* 靠屋脊的采光带 z=0.65m；平顶则放在屋面一侧，与光伏错开 */
+      var zc=state.roofShape==="flat"?1.15:sg*.5;
+      var xc=skyCount<=1?0:(-1.3+i*2.6/(skyCount-1));
+      var sy=surfaceY(z.key,zc)+.16;
+      frame.rotation.x=tilt;frame.position.set(xc,sy,zc);propsGroup.add(frame);
+      mesh.rotation.x=tilt;mesh.position.set(xc,sy+.06,zc);propsGroup.add(mesh);
+    });
+    if(cfg.heater){
+      /* 热水器：固定在屋面左侧独立机位，避开光伏带与风机带；抬高支架让水箱与集热板清晰可见，
+         只要区域配置启用就一定会加入 propsGroup 渲染。 */
+      var hz=state.roofShape==="flat"?2.0:sg*.9;
+      var hx=-2.35;
+      var hg=new THREE.Group();hg.name="solarWaterHeater";
+      var tank=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,1.0,20),new THREE.MeshStandardMaterial({color:0xfef3c7,metalness:.3,emissive:0xf59e0b,emissiveIntensity:.4}));
+      tank.rotation.z=Math.PI/2;hg.add(tank);
+      var collector=new THREE.Mesh(new THREE.BoxGeometry(1.05,.05,.6),new THREE.MeshStandardMaterial({color:0x0e7490,metalness:.35,roughness:.4}));
+      collector.position.set(0,-.22,.36);hg.add(collector);
+      [-.38,.38].forEach(function(px){
+        var leg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.55,8),new THREE.MeshStandardMaterial({color:0x475569}));
+        leg.position.set(px,-.42,0);hg.add(leg);
+      });
+      hg.rotation.x=tilt;hg.position.set(hx,surfaceY(z.key,hz)+.55,hz);propsGroup.add(hg);
+    }
+    /* 风机：数量不限但一律沿屋面平铺，不再向上叠层。
+       每行 3 台沿 x 均布，超出后向檐口方向增加新行；塔基按坡面高度落在屋面上。 */
+    for(var i=0;i<cfg.turbines;i++){
+      var g=new THREE.Group();
+      var tower=new THREE.Mesh(new THREE.CylinderGeometry(.1,.15,2.2,12),new THREE.MeshStandardMaterial({color:0xe2e8f0}));tower.position.y=1.1;g.add(tower);
+      var hub=new THREE.Group();hub.position.set(0,2.25,.16);
+      for(var b=0;b<3;b++){var arm=new THREE.Group();arm.rotation.z=b*Math.PI*2/3;var blade=new THREE.Mesh(new THREE.BoxGeometry(.1,1.05,.04),new THREE.MeshStandardMaterial({color:0xffffff}));blade.position.y=.52;arm.add(blade);hub.add(arm);}
+      var row=Math.floor(i/3),col=i%3;
+      var tz=state.roofShape==="flat"?(-1.75+row*1.75):sg*(.55+Math.min(row,2)*.95);
+      /* x 从 -1.0 起排，避开左侧 x=-2.35 的热水器机位 */
+      var tx=-1.0+col*1.6;
+      g.add(hub);g.userData.hub=hub;g.position.set(tx,surfaceY(z.key,tz)+.1,tz);propsGroup.add(g);
+    }
+  });
+}
+function animate(){
+  requestAnimationFrame(animate);if(!threeReady)return;
+  propsGroup.children.forEach(function(o){if(o.userData&&o.userData.hub)o.userData.hub.rotation.z+=.02;});
+  if(windPoints){
+    var arr=windPoints.geometry.attributes.position.array;
+    for(var i=0;i<arr.length;i+=3){arr[i]+=windDir.x*.035;arr[i+2]+=windDir.z*.035;if(arr[i]>9)arr[i]=-9;if(arr[i]<-9)arr[i]=9;if(arr[i+2]>9)arr[i+2]=-9;if(arr[i+2]<-9)arr[i+2]=9;}
+    windPoints.geometry.attributes.position.needsUpdate=true;
+  }
+  controls.update();renderer.render(scene,camera);
+}
+/* 启动 */
+refresh(true);initThree();
+</script>
+</body>
+</html>
